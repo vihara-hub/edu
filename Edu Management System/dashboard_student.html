@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <h2>Student Dashboard</h2>
+    <form id="studentForm">
+      <input type="text" id="sname" placeholder="Full Name" required>
+      <input type="text" id="grade" placeholder="Grade" required>
+      <input type="text" id="maths" placeholder="Maths Marks" required>
+      <input type="text" id="science" placeholder="Science Marks" required>
+      <input type="text" id="english" placeholder="English Marks" required>
+      <button type="submit">Submit</button>
+    </form>
+
+    <h3>Your Submitted Data</h3>
+    <ul id="studentList"></ul>
+    <button onclick="signOut()">Sign Out</button>
+  </div>
+
+  <script>
+    const form = document.getElementById("studentForm");
+    const list = document.getElementById("studentList");
+    const username = localStorage.getItem("username");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const student = {
+        username,
+        name: document.getElementById("sname").value,
+        grade: document.getElementById("grade").value,
+        maths: document.getElementById("maths").value,
+        science: document.getElementById("science").value,
+        english: document.getElementById("english").value
+      };
+
+      const students = JSON.parse(localStorage.getItem("students") || "[]");
+      const index = students.findIndex(s => s.username === username);
+      if (index > -1) students[index] = student;
+      else students.push(student);
+      localStorage.setItem("students", JSON.stringify(students));
+
+      render();
+      form.reset();
+    });
+
+    function render() {
+      list.innerHTML = "";
+      const students = JSON.parse(localStorage.getItem("students") || "[]");
+      const student = students.find(s => s.username === username);
+      if (student) {
+        const li = document.createElement("li");
+        li.textContent = `Name: ${student.name}, Grade: ${student.grade}, Maths: ${student.maths}, Science: ${student.science}, English: ${student.english}`;
+        list.appendChild(li);
+      }
+    }
+
+    function signOut() {
+      localStorage.clear();
+      window.location.href = "index.html";
+    }
+
+    render();
+  </script>
+</body>
+</html>

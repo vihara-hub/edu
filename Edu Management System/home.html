@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EduFlow - Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      background-color: #0077cc;
+      padding: 10px 20px;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .banner {
+      text-align: center;
+      padding: 40px;
+      background-color: #f0f8ff;
+    }
+    .banner p {
+      max-width: 900px;
+      margin: auto;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      padding: 40px;
+    }
+    .gallery img {
+      width: 400px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+    .gallery img:hover {
+      transform: scale(1.03);
+    }
+    .login-section {
+      text-align: center;
+      padding: 40px;
+    }
+    .login-section button {
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .login-section button:hover {
+      background-color: #005fa3;
+    }
+    .footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>EduFlow Management System</h1>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="mailto:contact@eduflow.com">Email</a>
+    <a href="#">Help</a>
+    <a href="#">Contact Details</a>
+  </nav>
+</header>
+
+<section class="banner">
+  <h2>Welcome to EduFlow!</h2>
+  <p>EduFlow is a modern academic management platform that provides a centralized, offline environment for students, instructors, and administrators. Students can enter marks, view comments, and check schedules. Instructors can access student data and provide feedback. Admins can manage users and records with full CRUD capabilities. The platform is user-friendly, secure, and efficient, ensuring smooth academic workflows without relying on the internet.</p>
+</section>
+
+<section class="gallery">
+  <img src="img/images (2).jpg" alt="Students using laptop">
+  <img src="img/iStock-826217144-scaled.webp" alt="Students in classroom">
+  <img src="img/images (1).jpg" alt="Teacher mentoring student">
+  <img src="img/students-future.jpg" alt="Smiling students">
+  <img src="img/Top10_Essential_Trait_GoodStudent.jpg.webp" alt="Happy student with thumbs up">
+</section>
+
+<section class="login-section">
+  <h2>Get Started Now</h2>
+  <p>Login to access your personalized dashboard based on your role.</p>
+  <a href="index.html"><button>Login to EduFlow</button></a>
+</section>
+
+<div class="footer">
+  &copy; 2025 EduFlow System | Designed by Sandul
+</div>
+
+</body>
+</html>

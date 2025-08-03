@@ -1,0 +1,9 @@
+{
+  "users": [
+    { "username": "admin1", "password": "adminpass", "role": "admin" },
+    { "username": "teacher1", "password": "teachpass", "role": "instructor" },
+    { "username": "student1", "password": "studpass", "role": "student" }
+  ],
+  "students": [],
+  "comments": []
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <h2>Admin Dashboard</h2>
+
+    <h3>Add User (Student/Instructor)</h3>
+    <form id="addUserForm">
+      <input type="text" id="newUsername" placeholder="Username" required>
+      <input type="text" id="newPassword" placeholder="Password" required>
+      <select id="newRole" required>
+        <option value="student">Student</option>
+        <option value="instructor">Instructor</option>
+      </select>
+      <button type="submit">Add User</button>
+    </form>
+
+    <h3>Manage Users</h3>
+    <ul id="userList"></ul>
+
+    <h3>View All Student Data</h3>
+    <ul id="studentList"></ul>
+
+    <button onclick="signOut()">Sign Out</button>
+  </div>
+
+  <script>
+    function loadUsers() {
+      return JSON.parse(localStorage.getItem("users") || "[]");
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem("users", JSON.stringify(users));
+    }
+
+    function renderUsers() {
+      const list = document.getElementById("userList");
+      const users = loadUsers();
+      list.innerHTML = "";
+      users.forEach((user, index) => {
+        if (user.role !== "admin") {
+          const li = document.createElement("li");
+          li.innerHTML = `
+            ${user.username} (${user.role}) 
+            <button onclick="deleteUser(${index})">Delete</button>
+          `;
+          list.appendChild(li);
+        }
+      });
+    }
+
+    function deleteUser(index) {
+      const users = loadUsers();
+      users.splice(index, 1);
+      saveUsers(users);
+      renderUsers();
+    }
+
+    document.getElementById("addUserForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = document.getElementById("newUsername").value;
+      const password = document.getElementById("newPassword").value;
+      const role = document.getElementById("newRole").value;
+
+      const users = loadUsers();
+      users.push({ username, password, role });
+      saveUsers(users);
+      renderUsers();
+      this.reset();
+    });
+
+    function renderStudents() {
+      const list = document.getElementById("studentList");
+      const students = JSON.parse(localStorage.getItem("students") || "[]");
+      list.innerHTML = "";
+      students.forEach(s => {
+        const li = document.createElement("li");
+        li.textContent = `Username: ${s.username}, Name: ${s.name}, Grade: ${s.grade}, Maths: ${s.maths}, Science: ${s.science}, English: ${s.english}`;
+        list.appendChild(li);
+      });
+    }
+
+    function signOut() {
+      localStorage.clear();
+      window.location.href = "index.html";
+    }
+
+    // Load internal users from data.json on first login
+    if (!localStorage.getItem("users")) {
+      fetch("js/data.json")
+        .then(res => res.json())
+        .then(data => {
+          localStorage.setItem("users", JSON.stringify(data.users));
+          renderUsers();
+        });
+    } else {
+      renderUsers();
+    }
+
+    renderStudents();
+  </script>
+</body>
+</html>

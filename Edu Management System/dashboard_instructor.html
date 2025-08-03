@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Instructor Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <h2>Instructor Dashboard</h2>
+
+    <h3>All Student Data</h3>
+    <ul id="studentList"></ul>
+
+    <h3>Add Comment for Student</h3>
+    <form id="commentForm">
+      <input type="text" id="stuUsername" placeholder="Student Username" required>
+      <textarea id="comment" placeholder="Enter comment..." required></textarea>
+      <button type="submit">Add Comment</button>
+    </form>
+
+    <h3>Comments</h3>
+    <ul id="commentList"></ul>
+
+    <button onclick="signOut()">Sign Out</button>
+  </div>
+  <script>
+    function renderStudents() {
+      const list = document.getElementById("studentList");
+      const students = JSON.parse(localStorage.getItem("students") || "[]");
+      list.innerHTML = "";
+      students.forEach(s => {
+        const li = document.createElement("li");
+        li.textContent = `Username: ${s.username}, Name: ${s.name}, Grade: ${s.grade}, Maths: ${s.maths}, Science: ${s.science}, English: ${s.english}`;
+        list.appendChild(li);
+      });
+    }
+
+    function renderComments() {
+      const commentList = document.getElementById("commentList");
+      const comments = JSON.parse(localStorage.getItem("comments") || "[]");
+      commentList.innerHTML = "";
+      comments.forEach(c => {
+        const li = document.createElement("li");
+        li.textContent = `To ${c.to}: ${c.text}`;
+        commentList.appendChild(li);
+      });
+    }
+
+    document.getElementById("commentForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const to = document.getElementById("stuUsername").value;
+      const text = document.getElementById("comment").value;
+      const comments = JSON.parse(localStorage.getItem("comments") || "[]");
+      comments.push({ to, text });
+      localStorage.setItem("comments", JSON.stringify(comments));
+      renderComments();
+      this.reset();
+    });
+
+    function signOut() {
+      localStorage.clear();
+      window.location.href = "index.html";
+    }
+
+    renderStudents();
+    renderComments();
+  </script>
+</body>
+</html>
